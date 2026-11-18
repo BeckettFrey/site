@@ -4,7 +4,33 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Beckett Frey</title>
+<meta name="description" content="Beckett Frey is a software engineer who builds for founders, research labs, and nonprofits that know what needs to exist. Open to projects." />
+<meta property="og:title" content="Beckett Frey, Software Engineer" />
+<meta property="og:description" content="Software for founders, research labs, and nonprofits that know what needs to exist. Open to projects." />
+<meta property="og:image" content="https://beckettfrey.com/poster.jpg" />
+<meta property="og:url" content="https://beckettfrey.com/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
+  /* Nunito, self-hosted variable font: one file per subset covers 400–800 */
+  @font-face {
+    font-family: "Nunito";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("assets/fonts/nunito-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Nunito";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("assets/fonts/nunito-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
   :root {
     --accent: #e8ebe4;
     --ink: #0a0a0a;
@@ -20,32 +46,38 @@
     background: var(--ink);
     color: var(--ink);
     font-family: var(--body);
-    height: 100vh;
-    overflow: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
+  ::selection { background: var(--ink); color: var(--accent); }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* the document scrolls; the hero stays pinned beside it */
   .frame {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    height: 100vh;
+    align-items: start;
     padding: 54px;
     gap: 0;
   }
 
   /* ---------- LEFT: hero panel ---------- */
   .video-panel {
-    position: relative;
+    position: sticky;
+    top: 54px;
+    height: calc(100vh - 108px);
     overflow: hidden;
     color: var(--accent);
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: clamp(32px, 5vh, 64px) clamp(28px, 4vw, 48px);
-    background:
-      radial-gradient(ellipse at 30% 40%, #2a3a4a 0%, transparent 55%),
-      radial-gradient(ellipse at 70% 60%, #1a2530 0%, transparent 60%),
-      #0a0a0a;
+    /* flat stand-in until the poster frame paints */
+    background: #1a2530;
   }
 
   /* media layer: poster frame until play, then video */
@@ -86,7 +118,6 @@
     font-size: 14px;
     letter-spacing: 0.35em;
     text-transform: uppercase;
-    align-self: center;
   }
 
   .name-block {
@@ -133,8 +164,7 @@
     display: flex;
     flex-direction: column;
     gap: clamp(18px, 2.5vh, 32px);
-    overflow-y: auto;
-    min-height: 0;
+    min-height: calc(100vh - 108px);
   }
 
   .label {
@@ -157,7 +187,29 @@
     font-size: 16px;
     line-height: 1.55;
     max-width: 56ch;
+    text-wrap: pretty;
   }
+
+  /* primary action: the address itself, so it can be read or copied
+     even when no mail app answers the link */
+  .email-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 16px 22px;
+    background: var(--ink);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .email-cta svg { width: 18px; height: 18px; flex: none; }
+  .email-cta:hover { transform: translateY(-2px); background: var(--ink-soft); }
+  .email-cta:active { transform: translateY(0); }
+  .email-cta:focus-visible { outline-color: var(--ink); }
 
   .entry {
     display: grid;
@@ -171,7 +223,7 @@
   .entry .year { font-weight: 800; font-size: 18px; }
   .entry .title { font-weight: 800; font-size: 18px; margin-bottom: 6px; }
   .entry ul { padding-left: 20px; }
-  .entry li { font-size: 15px; line-height: 1.55; }
+  .entry li { font-size: 15px; line-height: 1.55; text-wrap: pretty; }
 
   .entry.project { grid-template-columns: 1fr; }
   .entry .title a {
@@ -181,6 +233,7 @@
   }
   .entry .title a:hover { opacity: 0.75; }
 
+  /* secondary: the resume backs up the email, so it is outlined, not filled */
   .portfolio-btn {
     margin-top: auto;
     display: flex;
@@ -189,9 +242,9 @@
     gap: 12px;
     width: 100%;
     padding: 18px;
-    background: var(--ink);
-    color: var(--accent);
-    border: none;
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
     font-family: inherit;
     font-weight: 800;
     font-size: 16px;
@@ -213,11 +266,12 @@
     text-decoration: none;
     padding: 18px;
   }
-  .resume-split a:hover { background: var(--ink-soft); }
+  .resume-split a:hover { background: rgba(10, 10, 10, 0.06); }
+  .resume-split a:focus-visible { outline-offset: -4px; }
   .resume-split .resume-view { flex: 1; }
   .resume-split .resume-download {
     padding: 18px 22px;
-    border-left: 1px solid rgba(232, 235, 228, 0.25);
+    border-left: 1.5px solid var(--ink);
   }
 
   /* availability tag, flush to the hero's top-left corner like a label on a photo */
@@ -234,7 +288,10 @@
     letter-spacing: 0.25em;
     text-transform: uppercase;
     white-space: nowrap;
+    text-decoration: none;
   }
+  a.status-badge:hover { background: #fff; }
+  a.status-badge:focus-visible { outline-color: var(--accent); }
 
   /* discreet hero-video credit, tucked in the opposite corner from the badge */
   .credit {
@@ -242,23 +299,31 @@
     top: 12px;
     right: 14px;
     z-index: 4;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.02em;
-    color: rgba(255, 255, 255, 0.09);
+    color: rgba(255, 255, 255, 0.78);
     text-decoration: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 0, 0, 0.5);
     transition: color 0.2s ease;
   }
-  .credit:hover, .credit:focus-visible { color: rgba(255, 255, 255, 0.6); }
+  .credit:hover, .credit:focus-visible { color: rgba(255, 255, 255, 0.9); }
 
   @media (prefers-reduced-motion: reduce) {
-    .socials a, .portfolio-btn, .credit { transition: none; }
+    .socials a, .portfolio-btn, .credit, .email-cta { transition: none; }
   }
 
   @media (max-width: 880px) {
-    html, body { height: auto; overflow: auto; }
-    .frame { grid-template-columns: 1fr; height: auto; min-height: 100vh; padding: 16px; }
-    .video-panel { min-height: 60vh; padding: 48px 32px; }
-    .info-panel { padding: 48px 32px; overflow-y: visible; }
+    .frame { grid-template-columns: 1fr; min-height: 100vh; padding: 16px; }
+    .video-panel { position: relative; top: auto; height: auto; min-height: 60vh; padding: 48px 32px; }
+    .info-panel { padding: 48px 32px; min-height: 0; }
+    /* thumb-sized targets */
+    .socials a { width: 44px; height: 44px; padding: 7px; }
+  }
+
+  @media (max-width: 480px) {
+    .info-panel { padding: 40px 22px; }
+    .entry { grid-template-columns: 1fr; gap: 2px; }
+    .email-cta { display: flex; justify-content: center; }
   }
 </style>
 </head>
@@ -268,7 +333,7 @@
 
   <section class="video-panel">
 
-    <div class="status-badge">Open to Projects</div>
+    <a class="status-badge" href="mailto:hello@beckettfrey.com">Open to Projects</a>
 
     <a class="credit" href="https://clarkjoe.com" target="_blank" rel="noopener">Video: Joe Clark</a>
 
@@ -314,13 +379,19 @@
   <section class="info-panel">
 
     <div class="section">
-      <p class="label">About Me</p>
       <h2 class="heading">Most good ideas are one engineer away</h2>
-        <p class="body-text">
-  Early on, I realized I didn't want to become exceptionally good at one thing. I wanted to become exceptionally good at learning new things. That mindset led me to software, where every project is a new kind of problem. So far, the work I've enjoyed most has been for people who know what needs to exist and can't build it themselves. A non-technical founder with a burning idea. A clinical lab with world-class expertise in speech and none in software. A nonprofit with an essential tool and a maintainer determined to keep it running. If that's your project, I'd love to hear more.
-</p></div>
+      <p class="body-text">
+        Early on, I realized I didn't want to become exceptionally good at one thing. I wanted to become exceptionally good at learning new things. That mindset led me to software, where every project is a new kind of problem. So far, the work I've enjoyed most has been for people who know what needs to exist and can't build it themselves. A non-technical founder with a burning idea. A clinical lab with world-class expertise in speech and none in software. A nonprofit with an essential tool and a maintainer determined to keep it running. If that's your project, I'd love to hear more.
+      </p>
+      <a class="email-cta" href="mailto:hello@beckettfrey.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+        </svg>
+        <span>hello@beckettfrey.com</span>
+      </a>
+    </div>
     <div class="section">
-      <p class="label">Education</p>
+      <h2 class="label">Education</h2>
       <div class="entry">
         <span class="year">2025</span>
         <div>
@@ -334,7 +405,7 @@
     </div>
 
     <div class="section">
-      <p class="label">Experience</p>
+      <h2 class="label">Experience</h2>
 
       <div class="entry">
         <span class="year">2026</span>
@@ -378,7 +449,7 @@
     </div>
 
     <div class="section">
-      <p class="label">Projects</p>
+      <h2 class="label">Projects</h2>
 
       <div class="entry project">
         <div>
