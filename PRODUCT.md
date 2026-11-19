@@ -12,7 +12,7 @@ Prospective clients looking for a contract software engineer. They are people wh
 
 ## Product Purpose
 
-beckettfrey.com is Beckett Frey's personal site and contracting front door. Success is a visitor sending an email to hello@beckettfrey.com. The resume, experience, and projects are there as proof that supports that email; they aren't the goal.
+beckettfrey.com is Beckett Frey's personal site and contracting front door. Success is a visitor opening or downloading the resume. The About copy, experience, and projects earn that click; email is the follow-on contact channel once they have read it.
 
 ## Positioning
 
@@ -41,7 +41,7 @@ Beckett is a generalist who is deliberately good at learning new domains, and wo
 
 ## Product Principles
 
-1. Every element should move a prospective client toward sending an email.
+1. Every element should move a prospective client toward opening the resume.
 2. Proof over claims: show real projects and outcomes rather than adjectives.
 3. Write for non-technical readers: plain language, no jargon they'd need to decode.
 4. Stay small: one page, fast to load, nothing to maintain beyond the HTML.

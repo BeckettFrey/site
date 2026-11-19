@@ -1,0 +1,2 @@
+# GitHub Pages: keep project notes out of the published site
+exclude: [CLAUDE.md, CLAUDE.local.md, PRODUCT.md]

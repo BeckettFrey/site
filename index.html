@@ -32,10 +32,16 @@
   }
 
   :root {
-    --accent: #e8ebe4;
-    --ink: #0a0a0a;
-    --ink-soft: #1a1a1a;
-    --rule: rgba(0, 0, 0, 0.18);
+    /* "Lakeside": every hue is sampled from the hero footage (poster.jpg) */
+    --frame: #15202a;        /* the lake at depth: the frame around everything */
+    --accent: #f3efe7;       /* warm paper: info panel and light type */
+    --ink: #1d1b1a;          /* warm near-black text */
+    --ink-soft: #3a3633;
+    --red: #a3423d;          /* picnic-table red: reserved for the resume */
+    --red-deep: #8c3632;
+    --slate: #4a5f73;        /* lake slate: section labels */
+    --rule: rgba(29, 27, 26, 0.14);
+    --radius: 22px;          /* matches Nunito's rounded terminals */
     --body: 'Nunito', system-ui, sans-serif;
     --display: 'Nunito', system-ui, sans-serif;
   }
@@ -43,13 +49,13 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
-    background: var(--ink);
+    background: var(--frame);
     color: var(--ink);
     font-family: var(--body);
     -webkit-font-smoothing: antialiased;
   }
 
-  ::selection { background: var(--ink); color: var(--accent); }
+  ::selection { background: var(--red); color: var(--accent); }
 
   a:focus-visible {
     outline: 2px solid currentColor;
@@ -71,13 +77,14 @@
     top: 54px;
     height: calc(100vh - 108px);
     overflow: hidden;
+    border-radius: var(--radius) 0 0 var(--radius);
     color: var(--accent);
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: clamp(32px, 5vh, 64px) clamp(28px, 4vw, 48px);
     /* flat stand-in until the poster frame paints */
-    background: #1a2530;
+    background: #22303c;
   }
 
   /* media layer: poster frame until play, then video */
@@ -98,8 +105,8 @@
     z-index: 1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse at 50% 45%, rgba(10, 16, 22, 0.35) 0%, transparent 70%),
-      linear-gradient(180deg, rgba(10, 10, 10, 0.3) 0%, rgba(10, 10, 10, 0.08) 45%, rgba(10, 10, 10, 0.45) 100%);
+      radial-gradient(ellipse at 50% 45%, rgba(21, 32, 42, 0.35) 0%, transparent 70%),
+      linear-gradient(180deg, rgba(21, 32, 42, 0.3) 0%, rgba(21, 32, 42, 0.06) 45%, rgba(21, 32, 42, 0.5) 100%);
   }
 
   .video-panel > .name-block,
@@ -165,6 +172,7 @@
     flex-direction: column;
     gap: clamp(18px, 2.5vh, 32px);
     min-height: calc(100vh - 108px);
+    border-radius: 0 var(--radius) var(--radius) 0;
   }
 
   .label {
@@ -172,6 +180,7 @@
     letter-spacing: 0.3em;
     text-transform: uppercase;
     font-weight: 700;
+    color: var(--slate);
     margin-bottom: 14px;
   }
 
@@ -189,27 +198,6 @@
     max-width: 56ch;
     text-wrap: pretty;
   }
-
-  /* primary action: the address itself, so it can be read or copied
-     even when no mail app answers the link */
-  .email-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 22px;
-    padding: 16px 22px;
-    background: var(--ink);
-    color: var(--accent);
-    font-weight: 800;
-    font-size: 16px;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    transition: transform 0.15s ease, background-color 0.15s ease;
-  }
-  .email-cta svg { width: 18px; height: 18px; flex: none; }
-  .email-cta:hover { transform: translateY(-2px); background: var(--ink-soft); }
-  .email-cta:active { transform: translateY(0); }
-  .email-cta:focus-visible { outline-color: var(--ink); }
 
   .entry {
     display: grid;
@@ -229,11 +217,15 @@
   .entry .title a {
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color 0.15s ease;
   }
-  .entry .title a:hover { opacity: 0.75; }
+  .entry .title a:hover { color: var(--red); }
+  .entry .title a:focus-visible { outline-color: var(--red); border-radius: 4px; }
 
-  /* secondary: the resume backs up the email, so it is outlined, not filled */
+  /* primary action: the resume is the page's goal, so it is the one solid control */
   .portfolio-btn {
     margin-top: auto;
     display: flex;
@@ -242,19 +234,22 @@
     gap: 12px;
     width: 100%;
     padding: 18px;
-    background: transparent;
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
+    background: var(--red);
+    color: var(--accent);
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px -10px rgba(29, 27, 26, 0.35);
     font-family: inherit;
     font-weight: 800;
     font-size: 16px;
     letter-spacing: 0.05em;
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .portfolio-btn svg { width: 18px; height: 18px; }
-  .portfolio-btn:hover { transform: translateY(-2px); }
+  .portfolio-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -10px rgba(29, 27, 26, 0.4); }
 
   /* split resume bar: full-width view zone + icon download zone */
   .resume-split { padding: 0; }
@@ -266,21 +261,26 @@
     text-decoration: none;
     padding: 18px;
   }
-  .resume-split a:hover { background: rgba(10, 10, 10, 0.06); }
-  .resume-split a:focus-visible { outline-offset: -4px; }
+  .resume-split a:hover { background: var(--red-deep); }
+  .resume-split a:focus-visible { outline-offset: -5px; border-radius: 10px; }
   .resume-split .resume-view { flex: 1; }
   .resume-split .resume-download {
     padding: 18px 22px;
-    border-left: 1.5px solid var(--ink);
+    border-left: 1px solid rgba(243, 239, 231, 0.3);
   }
 
-  /* availability tag, flush to the hero's top-left corner like a label on a photo */
+  /* availability tag: a pill tucked inside the hero's rounded corner */
   .status-badge {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 18px;
+    left: 18px;
     z-index: 4;
-    padding: 12px 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px 9px 13px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.5);
     background: var(--accent);
     color: var(--ink);
     font-size: 11px;
@@ -291,13 +291,21 @@
     text-decoration: none;
   }
   a.status-badge:hover { background: #fff; }
+  /* availability dot: the one place the red appears in the hero */
+  .status-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+  }
   a.status-badge:focus-visible { outline-color: var(--accent); }
 
   /* discreet hero-video credit, tucked in the opposite corner from the badge */
   .credit {
     position: absolute;
-    top: 12px;
-    right: 14px;
+    top: 28px;
+    right: 22px;
     z-index: 4;
     font-size: 11px;
     letter-spacing: 0.02em;
@@ -309,13 +317,55 @@
   .credit:hover, .credit:focus-visible { color: rgba(255, 255, 255, 0.9); }
 
   @media (prefers-reduced-motion: reduce) {
-    .socials a, .portfolio-btn, .credit, .email-cta { transition: none; }
+    .socials a, .portfolio-btn, .credit { transition: none; }
+  }
+
+  /* desktop: pin the black frame's top and bottom edges so the info panel
+     scrolls beneath them, like a window, while the page itself scrolls */
+  @media (min-width: 881px) {
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: var(--frame);
+      z-index: 10;
+      pointer-events: none;
+    }
+    body::before { top: 0; }
+    body::after { bottom: 0; }
+
+    /* the info panel scrolls through a fixed window, so its right corners are
+       drawn on the window, not the panel: frame-coloured masks outside an arc */
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: fixed;
+      right: 54px;
+      width: var(--radius);
+      height: var(--radius);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .frame::before {
+      top: 54px;
+      background: radial-gradient(circle at 0 100%, transparent calc(var(--radius) - 0.5px), var(--frame) var(--radius));
+    }
+    .frame::after {
+      bottom: 54px;
+      background: radial-gradient(circle at 0 0, transparent calc(var(--radius) - 0.5px), var(--frame) var(--radius));
+    }
   }
 
   @media (max-width: 880px) {
     .frame { grid-template-columns: 1fr; min-height: 100vh; padding: 16px; }
-    .video-panel { position: relative; top: auto; height: auto; min-height: 60vh; padding: 48px 32px; }
-    .info-panel { padding: 48px 32px; min-height: 0; }
+    :root { --radius: 18px; }
+    .video-panel { position: relative; top: auto; height: auto; min-height: 60vh; padding: 48px 32px; border-radius: var(--radius) var(--radius) 0 0; }
+    .info-panel { padding: 48px 32px; min-height: 0; border-radius: 0 0 var(--radius) var(--radius); }
+    .status-badge { top: 14px; left: 14px; }
+    .credit { top: 24px; right: 18px; }
     /* thumb-sized targets */
     .socials a { width: 44px; height: 44px; padding: 7px; }
   }
@@ -323,7 +373,6 @@
   @media (max-width: 480px) {
     .info-panel { padding: 40px 22px; }
     .entry { grid-template-columns: 1fr; gap: 2px; }
-    .email-cta { display: flex; justify-content: center; }
   }
 </style>
 </head>
@@ -383,12 +432,6 @@
       <p class="body-text">
         Early on, I realized I didn't want to become exceptionally good at one thing. I wanted to become exceptionally good at learning new things. That mindset led me to software, where every project is a new kind of problem. So far, the work I've enjoyed most has been for people who know what needs to exist and can't build it themselves. A non-technical founder with a burning idea. A clinical lab with world-class expertise in speech and none in software. A nonprofit with an essential tool and a maintainer determined to keep it running. If that's your project, I'd love to hear more.
       </p>
-      <a class="email-cta" href="mailto:hello@beckettfrey.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
-        </svg>
-        <span>hello@beckettfrey.com</span>
-      </a>
     </div>
     <div class="section">
       <h2 class="label">Education</h2>
