@@ -8,7 +8,7 @@ Personal site for beckettfrey.com: a single static page with no build step, depe
 
 ## Structure
 
-Everything lives in `index.html`: inline `<style>`, markup, and one small inline `<script>`. Keep it that way; don't split into separate files or add a framework.
+Everything lives in `index.html`: inline `<style>`, markup, and one small inline `<script>`. The `<head>` also carries a JSON-LD block (site name and Person data for search engines); keep it in sync with the name, role and profile links on the page. Keep it that way; don't split into separate files or add a framework.
 
 - **Layout**: a two-column grid (`.frame`). On the left, `.video-panel` holds the hero video (`hero.mp4`, with `poster.jpg` as the poster frame) under a scrim, plus the name block and social icons. On the right, `.info-panel` holds the About, Education, Experience, and Projects sections and the resume bar. Below 880px the columns stack and the page scrolls. On desktop the body is `overflow: hidden` and only the info panel scrolls.
 - **Hero positioning**: `.name-block` is pushed down with `translateY` (14vh on mobile, 19vh at ≥881px) so the title clears the subject in the video frame. These values are tuned to the current `hero.mp4` crop, so recheck them if the video changes.
