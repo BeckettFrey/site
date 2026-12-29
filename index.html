@@ -81,7 +81,7 @@
     color: var(--accent);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-end;
     padding: clamp(32px, 5vh, 64px) clamp(28px, 4vw, 48px);
     /* flat stand-in until the poster frame paints */
     background: #22303c;
@@ -106,8 +106,8 @@
     z-index: 1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse at 50% 45%, rgba(21, 32, 42, 0.35) 0%, transparent 70%),
-      linear-gradient(180deg, rgba(21, 32, 42, 0.3) 0%, rgba(21, 32, 42, 0.06) 45%, rgba(21, 32, 42, 0.5) 100%),
+      radial-gradient(ellipse at 22% 86%, rgba(21, 32, 42, 0.45) 0%, transparent 65%),
+      linear-gradient(180deg, rgba(21, 32, 42, 0.3) 0%, rgba(21, 32, 42, 0.06) 45%, rgba(21, 32, 42, 0.55) 100%),
       linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
   }
 
@@ -129,28 +129,20 @@
     text-transform: uppercase;
   }
 
+  /* name and socials sit bottom-left, over the calm foreground of the frame,
+     so the title never crosses the subject */
   .name-block {
-    text-align: center;
-    margin: auto 0;
-    /* nudge below the face in the hero frame */
-    transform: translateY(14vh);
+    text-align: left;
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
-  }
-  /* on desktop the cover-crop puts the title over the laptop — drop it lower
-     so it clears the typing (mobile crop differs and is left as-is) */
-  @media (min-width: 881px) {
-    .name-block { transform: translateY(19vh); }
   }
 
   .socials {
     display: flex;
-    gap: clamp(20px, 2.2vw, 32px);
-    margin-top: auto;
-    margin-bottom: clamp(40px, 5vh, 56px);
-    padding-top: clamp(32px, 5vh, 56px);
+    gap: clamp(18px, 2vw, 28px);
+    margin-top: clamp(20px, 3vh, 30px);
     color: var(--accent);
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .socials a {
@@ -200,6 +192,7 @@
     max-width: 56ch;
     text-wrap: pretty;
   }
+  .body-text + .body-text { margin-top: 12px; }
 
   .entry {
     display: grid;
@@ -210,8 +203,10 @@
 
   .entry + .entry { margin-top: 18px; }
 
-  .entry .year { font-weight: 800; font-size: 18px; }
-  .entry .title { font-weight: 800; font-size: 18px; margin-bottom: 6px; }
+  /* the year is a quiet marker; the title leads */
+  .entry .year { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; color: var(--slate); padding-top: 4px; }
+  .entry .title { font-weight: 800; font-size: 18px; margin-bottom: 4px; }
+  .entry .org { font-size: 15px; line-height: 1.55; color: var(--ink-soft); text-wrap: pretty; }
   .entry ul { padding-left: 20px; }
   .entry li { font-size: 15px; line-height: 1.55; text-wrap: pretty; }
 
@@ -228,8 +223,8 @@
   .entry .title a:focus-visible { outline-color: var(--red); border-radius: 4px; }
 
   /* primary action: the resume is the page's goal, so it is the one solid control */
+  .resume-dock { margin-top: auto; }
   .portfolio-btn {
-    margin-top: auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -359,6 +354,17 @@
       bottom: 54px;
       background: radial-gradient(circle at 0 0, transparent calc(var(--radius) - 0.5px), var(--frame) var(--radius));
     }
+
+    /* keep the resume in reach: the bar rides the bottom of the window while
+       the sections scroll under a paper fade */
+    .info-panel { padding-bottom: 0; }
+    .resume-dock {
+      position: sticky;
+      bottom: 54px;
+      z-index: 5;
+      padding: 28px 0 clamp(24px, 4vh, 40px);
+      background: linear-gradient(to bottom, rgba(243, 239, 231, 0), var(--accent) 28px);
+    }
   }
 
   @media (max-width: 880px) {
@@ -375,6 +381,7 @@
   @media (max-width: 480px) {
     .info-panel { padding: 40px 22px; }
     .entry { grid-template-columns: 1fr; gap: 2px; }
+    .entry .year { padding-top: 0; }
   }
 </style>
 </head>
@@ -432,65 +439,11 @@
     <div class="section">
       <h2 class="heading">Most good ideas are one engineer away</h2>
       <p class="body-text">
-        Early on, I realized I didn't want to become exceptionally good at one thing. I wanted to become exceptionally good at learning new things. That mindset led me to software, where every project is a new kind of problem. So far, the work I've enjoyed most has been for people who know what needs to exist and can't build it themselves. A non-technical founder with a burning idea. A clinical lab with world-class expertise in speech and none in software. A nonprofit with an essential tool and a maintainer determined to keep it running. If that's your project, I'd love to hear more.
+        I never wanted to be exceptionally good at one thing. I wanted to be exceptionally good at learning new things, and in software every project is a new kind of problem.
       </p>
-    </div>
-    <div class="section">
-      <h2 class="label">Education</h2>
-      <div class="entry">
-        <span class="year">2025</span>
-        <div>
-          <div class="title">B.S. Computer Science</div>
-          <ul>
-            <li>University of Wisconsin–Milwaukee</li>
-            <li>Dean's Honor List, Fall 2024 &amp; Spring 2025</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <h2 class="label">Experience</h2>
-
-      <div class="entry">
-        <span class="year">2026</span>
-        <div>
-          <div class="title">Consulting and Development</div>
-          <ul>
-            <li>Contracting for startups &amp; small businesses</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="entry">
-        <span class="year">2026</span>
-        <div>
-          <div class="title">Software Engineer (Volunteer)</div>
-          <ul>
-            <li>Environmental Data &amp; Governance Initiative (EDGI)</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="entry">
-        <span class="year">2025</span>
-        <div>
-          <div class="title">Research Intern</div>
-          <ul>
-            <li>WISC Lab, Waisman Center @ UW–Madison</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="entry">
-        <span class="year">2024</span>
-        <div>
-          <div class="title">Junior ML Engineer</div>
-          <ul>
-            <li>Hyperchess.ai</li>
-          </ul>
-        </div>
-      </div>
+      <p class="body-text">
+        The work I've enjoyed most has been for people who know what needs to exist and can't build it themselves: a founder with a burning idea, a clinical lab with world-class speech expertise and no software, a nonprofit with an essential tool to keep running. If that's your project, I'd love to hear more.
+      </p>
     </div>
 
     <div class="section">
@@ -527,6 +480,55 @@
       </div>
     </div>
 
+    <div class="section">
+      <h2 class="label">Experience</h2>
+
+      <div class="entry">
+        <span class="year">2026</span>
+        <div>
+          <div class="title">Consulting and Development</div>
+          <div class="org">Contracting for startups &amp; small businesses</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="year">2026</span>
+        <div>
+          <div class="title">Software Engineer (Volunteer)</div>
+          <div class="org">Environmental Data &amp; Governance Initiative (EDGI)</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="year">2025</span>
+        <div>
+          <div class="title">Research Intern</div>
+          <div class="org">WISC Lab, Waisman Center @ UW–Madison</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <span class="year">2024</span>
+        <div>
+          <div class="title">Junior ML Engineer</div>
+          <div class="org">Hyperchess.ai</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="label">Education</h2>
+      <div class="entry">
+        <span class="year">2025</span>
+        <div>
+          <div class="title">B.S. Computer Science</div>
+          <div class="org">University of Wisconsin–Milwaukee</div>
+          <div class="org">Dean's Honor List, Fall 2024 &amp; Spring 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-dock">
     <div class="portfolio-btn resume-split">
       <a class="resume-view" href="https://cdn.jsdelivr.net/gh/beckettfrey/latex-resume@main/resume.pdf" target="_blank" rel="noopener">
         <span>View Resume</span>
@@ -536,6 +538,7 @@
           <path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/>
         </svg>
       </a>
+    </div>
     </div>
 
   </section>
