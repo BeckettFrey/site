@@ -197,7 +197,7 @@
     transition: transform 0.15s ease;
     filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
   }
-  .socials a:hover { transform: translateY(-2px); }
+  @media (hover: hover) { .socials a:hover { transform: translateY(-2px); } }
   .socials svg { width: 100%; height: 100%; }
 
   /* ---------- RIGHT: info panel ---------- */
@@ -258,7 +258,7 @@
     text-underline-offset: 4px;
     transition: color 0.15s ease;
   }
-  .entry .title a:hover { color: var(--red); }
+  @media (hover: hover) { .entry .title a:hover { color: var(--red); } }
   .entry .title a:focus-visible { outline-color: var(--red); border-radius: 4px; }
 
   /* primary action: the resume is the page's goal, so it is the one solid control */
@@ -285,7 +285,8 @@
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .portfolio-btn svg { width: 18px; height: 18px; }
-  .portfolio-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -10px rgba(29, 27, 26, 0.4); }
+  /* hover effects only where a pointer can hover: on touch screens :hover sticks after a tap */
+  @media (hover: hover) { .portfolio-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -10px rgba(29, 27, 26, 0.4); } }
 
   /* split resume bar: full-width view zone + icon download zone */
   /* no gap and full-height halves, so each half's hover fill meets the divider */
@@ -298,12 +299,17 @@
     text-decoration: none;
     padding: 18px;
   }
-  .resume-split a:hover { background: var(--red-deep); }
+  @media (hover: hover) { .resume-split a:hover { background: var(--red-deep); } }
+  .resume-split a:active { background: var(--red-deep); }
   .resume-split a:focus-visible { outline-offset: -5px; border-radius: 10px; }
-  .resume-split .resume-view { flex: 1; }
+  /* each half carries the bar's corner radius itself, and the phone's own
+     rectangular tap flash is turned off, so a press never shows square corners */
+  .resume-split a { -webkit-tap-highlight-color: transparent; }
+  .resume-split .resume-view { flex: 1; border-radius: 14px 0 0 14px; }
   .resume-split .resume-download {
     padding: 18px 22px;
     border-left: 1px solid rgba(243, 239, 231, 0.3);
+    border-radius: 0 14px 14px 0;
   }
 
   /* availability tag: a pill tucked inside the hero's rounded corner */
@@ -327,7 +333,7 @@
     white-space: nowrap;
     text-decoration: none;
   }
-  a.status-badge:hover { background: #fff; }
+  @media (hover: hover) { a.status-badge:hover { background: #fff; } }
   /* availability dot: the one place the red appears in the hero */
   .status-badge::before {
     content: "";
@@ -351,7 +357,8 @@
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 0, 0, 0.5);
     transition: color 0.2s ease;
   }
-  .credit:hover, .credit:focus-visible { color: rgba(255, 255, 255, 0.9); }
+  .credit:focus-visible { color: rgba(255, 255, 255, 0.9); }
+  @media (hover: hover) { .credit:hover { color: rgba(255, 255, 255, 0.9); } }
 
   @media (prefers-reduced-motion: reduce) {
     .socials a, .portfolio-btn, .credit { transition: none; }
@@ -579,6 +586,9 @@
 
 <script>
   (function () {
+    // iOS only applies :active (the pressed look) when a touch listener exists
+    document.addEventListener('touchstart', function () {}, { passive: true });
+
     // Bust returning visitors' 7-day browser cache of the jsDelivr PDF: a
     // query param bucketed to 6-hour windows makes the URL unique per
     // window, so a stale copy is served for at most 6 hours after the
