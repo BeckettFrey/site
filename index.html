@@ -116,9 +116,11 @@
     flex-direction: column;
     justify-content: center;
     padding: clamp(32px, 5vh, 64px) clamp(28px, 4vw, 48px);
-    /* flat stand-in until the poster frame paints; under the scrim's 30%
-       tint it shows as #22303c */
-    background: #314556;
+    /* stand-in until the poster frame paints: the photo's colours from top
+       to bottom (sky, trees, ground), so the photo fades in at the same
+       brightness instead of flashing from a flat colour. Resample if the
+       poster changes. */
+    background: linear-gradient(#a2a6c8 0%, #8b91ae 20%, #4c5040 40%, #524b34 60%, #9d7a78 80%, #d7baae 100%);
   }
 
   /* media layer: poster frame until play, then video */
