@@ -20,7 +20,7 @@ Everything lives in `index.html`: inline `<style>`, markup, and one small inline
 
 ## Hero video
 
-- **Tint**: the darkening is a flat 30% black layer in `.hero-scrim`, not a CSS `filter` on the `<video>`. A filter on the video leaves the panel's rounded corner unpainted in Chrome. Until the poster paints, the panel shows a 24×14 blur of `poster.jpg`, inlined as a data URI in `.video-panel`'s background (about 550 characters), so a reload sharpens in instead of flashing from a flat colour; `#314556` sits behind it as the last fallback. Regenerate the blur if the poster changes.
+- **Tint**: the darkening is a flat 30% black layer in `.hero-scrim`, not a CSS `filter` on the `<video>`. A filter on the video leaves the panel's rounded corner unpainted in Chrome. Until the poster paints, `.video-panel` shows a six-stop vertical gradient sampled from `poster.jpg` (the average colour at 0/20/40/60/80/100% of its height), so a load or reload fades in at the photo's brightness instead of flashing from a flat colour. Resample the stops if the poster changes.
 - **File**: `hero.mp4` is H.264, 720p, no audio, with the index at the front. Its timeline must start at 0: a leading empty edit (even 41 ms) shows as a flash each time the loop restarts on iPhone. After re-exporting, check with `ffprobe` that `start_time` is `0.000000`.
 - **Autoplay**: the `<video>` needs `autoplay muted loop playsinline`. Phones can still refuse autoplay (iOS Low Power Mode, or Settings → Accessibility → Motion → Auto-Play Video Previews turned off); the poster then stays up, which is the intended fallback. Don't add a script to force playback.
 

@@ -116,10 +116,11 @@
     flex-direction: column;
     justify-content: center;
     padding: clamp(32px, 5vh, 64px) clamp(28px, 4vw, 48px);
-    /* stand-in until the poster frame paints: a 24x14 blur of poster.jpg,
-       inlined so it is there on the first paint and the photo sharpens in
-       instead of flashing from a flat colour. Regenerate if the poster changes. */
-    background: #314556 url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD//gAQTGF2YzYyLjI4LjEwMAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAOABgDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAADBf/EACMQAAICAgAFBQAAAAAAAAAAAAECAxEABQQSIVGRBhMiMTL/xAAWAQEBAQAAAAAAAAAAAAAAAAABAgP/xAAbEQACAgMBAAAAAAAAAAAAAAAAAQIDERMhUf/aAAwDAQACEQMRAD8AGPUEyAB41vxm8e5fiVqFRz2OnfvnY4nUwTQMiIkbEUG5brAwaAwkfOOlJqlIPnBWSSNFWs9CvvAhYMo6GssdFoOFEVTD3Xv9H7yw2T9JdTP/2Q==") center / cover no-repeat;
+    /* stand-in until the poster frame paints: the photo's colours from top
+       to bottom (sky, trees, ground), so the photo fades in at the same
+       brightness instead of flashing from a flat colour. Resample if the
+       poster changes. */
+    background: linear-gradient(#a2a6c8 0%, #8b91ae 20%, #4c5040 40%, #524b34 60%, #9d7a78 80%, #d7baae 100%);
   }
 
   /* media layer: poster frame until play, then video */
