@@ -4,16 +4,31 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal site for beckettfrey.com: a single static page with no build step, dependencies, or tests. `CNAME` indicates GitHub Pages hosting, so pushing to `main` deploys. To preview, open `index.html` directly or run `python3 -m http.server` from the repo root.
+Personal site for beckettfrey.com: a single static page with no build step, dependencies, or tests. `CNAME` indicates GitHub Pages hosting, so pushing to `main` deploys (about a minute; browsers cache files for 10 minutes). `_config.yml` keeps `CLAUDE.md` and `PRODUCT.md` out of the published site. `PRODUCT.md` holds the product brief: who the site is for and what it should feel like. To preview, run `python3 -m http.server` from the repo root.
+
+The design goal is elegance through simplicity. Prefer removing to adding, and don't restyle or restructure the page unless asked.
 
 ## Structure
 
-Everything lives in `index.html`: inline `<style>`, markup, and one small inline `<script>`. The `<head>` also carries a JSON-LD block (site name and Person data for search engines); keep it in sync with the name, role and profile links on the page. Keep it that way; don't split into separate files or add a framework.
+Everything lives in `index.html`: inline `<style>`, markup, and one small inline `<script>`. Keep it that way; don't split into separate files or add a framework. The only other assets are `hero.mp4`, `poster.jpg`, `favicon.svg`, and the self-hosted fonts in `assets/fonts/`.
 
-- **Layout**: a two-column grid (`.frame`). On the left, `.video-panel` holds the hero video (`hero.mp4`, with `poster.jpg` as the poster frame) under a scrim, plus the name block and social icons. On the right, `.info-panel` holds the About, Education, Experience, and Projects sections and the resume bar. Below 880px the columns stack and the page scrolls. On desktop the body is `overflow: hidden` and only the info panel scrolls.
+- **Layout**: a two-column grid (`.frame`). On the left, `.video-panel` holds the hero video (`hero.mp4`, with `poster.jpg` as the poster frame) under a scrim, plus the "Open to Projects" badge, the video credit, the name block and the social icons. On the right, `.info-panel` holds the About, Education, Experience, and Projects sections and the resume bar. Below 880px the columns stack.
+- **Scrolling**: the document itself scrolls at every width. On desktop (≥881px) `.video-panel` is `position: sticky`, and fixed frame-coloured bars (`body::before/::after`) plus corner masks (`.frame::before/::after`) make the info panel look like it scrolls inside a fixed window.
 - **Hero positioning**: `.name-block` is pushed down with `translateY` (14vh on mobile, 19vh at ≥881px) so the title clears the subject in the video frame. These values are tuned to the current `hero.mp4` crop, so recheck them if the video changes.
-- **Theme**: colors come from `:root` vars (`--accent`, `--ink`, `--ink-soft`, `--rule`). The font is `'Nunito'`, but no webfont is loaded, so it renders as `system-ui` unless Nunito is installed locally.
-- **Content entries**: Experience uses `.entry` (year column + details). Projects use `.entry.project` (single column, linked title).
+- **Theme**: the "Lakeside" palette, sampled from the hero footage, lives in `:root` vars: `--frame` (navy), `--accent` (warm paper), `--ink`, `--ink-soft`, `--red` and `--red-deep` (reserved for the resume button and link underlines), `--slate` (section labels), `--rule`, `--radius`. The font is Nunito, a self-hosted variable font (`assets/fonts/*.woff2`, weights 400–800, latin subset preloaded).
+- **Content entries**: Education and Experience use `.entry` (year column + details). Projects use `.entry.project` (single column, linked title).
+
+## Hero video
+
+- **Tint**: the darkening is a flat 30% black layer in `.hero-scrim`, not a CSS `filter` on the `<video>`. A filter on the video leaves the panel's rounded corner unpainted in Chrome. The panel's placeholder colour (`#314556`) is chosen so it shows as `#22303c` under that tint before the poster loads.
+- **File**: `hero.mp4` is H.264, 720p, no audio, with the index at the front. Its timeline must start at 0: a leading empty edit (even 41 ms) shows as a flash each time the loop restarts on iPhone. After re-exporting, check with `ffprobe` that `start_time` is `0.000000`.
+- **Autoplay**: the `<video>` needs `autoplay muted loop playsinline`. Phones can still refuse autoplay (iOS Low Power Mode, or Settings → Accessibility → Motion → Auto-Play Video Previews turned off); the poster then stays up, which is the intended fallback. Don't add a script to force playback.
+
+## Search and sharing
+
+The `<head>` carries the title, description, canonical URL, Open Graph tags and a JSON-LD block (WebSite name plus Person: role, university, GitHub and LinkedIn). Keep these in sync with the name, role and profile links on the page.
+
+`favicon.svg` is a ringed circle with "BF", traced from the GitHub profile logo and coloured from the palette (navy fill, red ring, paper letters). The letters are outlines, not text, so it needs no font.
 
 ## Resume links
 
@@ -24,5 +39,5 @@ The resume PDF isn't in this repo. It's built in the separate `beckettfrey/latex
 ## Content conventions
 
 - Escape `&` as `&amp;` in content (the existing entries do this).
-- External links use `target="_blank" rel="noopener"`.
-- The hero video credit (`.credit`, Joe Clark) is required attribution. It's intentionally near-invisible until hover, so don't remove it.
+- External links in the info panel use `target="_blank" rel="noopener"`.
+- The hero video credit (`.credit`, Joe Clark) is required attribution. It's intentionally small and discreet, so don't remove it.
