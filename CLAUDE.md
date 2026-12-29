@@ -10,7 +10,7 @@ The design goal is elegance through simplicity. Prefer removing to adding, and d
 
 ## Structure
 
-Everything lives in `index.html`: inline `<style>`, markup, and one small inline `<script>`. Keep it that way; don't split into separate files or add a framework. The only other assets are `hero.mp4`, `poster.jpg`, `favicon.svg`, and the self-hosted fonts in `assets/fonts/`.
+Everything lives in `index.html`: inline `<style>`, markup, and one small inline `<script>`. Keep it that way; don't split into separate files or add a framework. The only other assets are `hero.mp4`, `poster.jpg`, the icons (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`), and the self-hosted fonts in `assets/fonts/`.
 
 - **Layout**: a two-column grid (`.frame`). On the left, `.video-panel` holds the hero video (`hero.mp4`, with `poster.jpg` as the poster frame) under a scrim, plus the "Open to Projects" badge, the video credit, the name block and the social icons. On the right, `.info-panel` holds the About, Education, Experience, and Projects sections and the resume bar. Below 880px the columns stack.
 - **Scrolling**: the document itself scrolls at every width. On desktop (≥881px) `.video-panel` is `position: sticky`, and fixed frame-coloured bars (`body::before/::after`) plus corner masks (`.frame::before/::after`) make the info panel look like it scrolls inside a fixed window.
@@ -28,7 +28,7 @@ Everything lives in `index.html`: inline `<style>`, markup, and one small inline
 
 The `<head>` carries the title, description, canonical URL, Open Graph tags and a JSON-LD block (WebSite name plus Person: role, university, GitHub and LinkedIn). Keep these in sync with the name, role and profile links on the page.
 
-`favicon.svg` is a ringed circle with "BF", traced from the GitHub profile logo and coloured from the palette (navy fill, red ring, paper letters). The letters are outlines, not text, so it needs no font.
+`favicon.svg` is a ringed circle with "BF", traced from the GitHub profile logo and coloured from the palette (navy fill, red ring, paper letters). The letters are outlines, not text, so it needs no font. `favicon.ico` (16/32/48px) and `apple-touch-icon.png` (180px, on a navy square) are rendered from it for browsers that don't accept SVG icons, such as Safari and every iPhone browser; regenerate both if the SVG changes.
 
 ## Resume links
 
