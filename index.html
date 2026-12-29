@@ -288,7 +288,8 @@
   .portfolio-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -10px rgba(29, 27, 26, 0.4); }
 
   /* split resume bar: full-width view zone + icon download zone */
-  .resume-split { padding: 0; }
+  /* no gap and full-height halves, so each half's hover fill meets the divider */
+  .resume-split { padding: 0; gap: 0; align-items: stretch; }
   .resume-split a {
     display: flex;
     align-items: center;
