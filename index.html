@@ -360,6 +360,14 @@
   .credit:focus-visible { color: rgba(255, 255, 255, 0.9); }
   @media (hover: hover) { .credit:hover { color: rgba(255, 255, 255, 0.9); } }
 
+  /* legal line: sits in the frame, outside the card */
+  .legal {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: rgba(243, 239, 231, 0.55);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .socials a, .portfolio-btn, .credit { transition: none; }
   }
@@ -380,6 +388,16 @@
     }
     body::before { top: 0; }
     body::after { bottom: 0; }
+
+    .legal {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54px;
+      line-height: 54px;
+      z-index: 11;
+    }
 
     /* the info panel scrolls through a fixed window, so its right corners are
        drawn on the window, not the panel: frame-coloured masks outside an arc */
@@ -410,6 +428,7 @@
     .info-panel { padding: 48px 32px; min-height: 0; border-radius: 0 0 var(--radius) var(--radius); }
     .status-badge { top: 14px; left: 14px; }
     .credit { top: 24px; right: 18px; }
+    .legal { padding: 2px 0 20px; }
     /* thumb-sized targets */
     .socials a { width: 44px; height: 44px; padding: 7px; }
   }
@@ -584,6 +603,8 @@
 
 </main>
 
+<footer class="legal">&copy; <span id="year">2026</span> Beckett Frey LLC</footer>
+
 <script>
   (function () {
     // iOS only applies :active (the pressed look) when a touch listener exists
@@ -597,6 +618,10 @@
     if (resumeView) {
       resumeView.href += '?v=' + Math.floor(Date.now() / (6 * 60 * 60 * 1000));
     }
+
+    // Keep the footer year current; the year written in the markup is the fallback
+    var year = document.getElementById('year');
+    if (year) { year.textContent = new Date().getFullYear(); }
 
     // Download the resume with a dated filename: beckettfrey_resume_MM-DD-YY.pdf
     var resumeBtn = document.getElementById('resumeBtn');
