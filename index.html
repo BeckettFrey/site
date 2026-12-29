@@ -429,8 +429,21 @@
     .status-badge { top: 14px; left: 14px; }
     .credit { top: 24px; right: 18px; }
     .legal { padding: 2px 0 20px; }
+    /* the name sits a set distance above the icons, in normal flow, so the two
+       can't collide on short or zoomed screens; the distance tracks the screen
+       height so common phones look the same as with the old translateY */
+    .name-block { margin: auto 0 0; transform: none; }
+    .socials { margin-top: clamp(16px, calc(26vh - 163px), 64px); padding-top: 0; }
+    /* shrink the hero type on very narrow or zoomed screens instead of wrapping */
+    .name { font-size: min(48px, 12.8vw); }
+    .role { font-size: min(14px, 3.8vw); }
     /* thumb-sized targets */
     .socials a { width: 44px; height: 44px; padding: 7px; }
+  }
+
+  /* too narrow for badge and credit side by side: tuck the credit under the badge */
+  @media (max-width: 359px) {
+    .credit { top: 54px; left: 18px; right: auto; }
   }
 
   @media (max-width: 480px) {
