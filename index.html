@@ -302,10 +302,14 @@
   @media (hover: hover) { .resume-split a:hover { background: var(--red-deep); } }
   .resume-split a:active { background: var(--red-deep); }
   .resume-split a:focus-visible { outline-offset: -5px; border-radius: 10px; }
-  .resume-split .resume-view { flex: 1; }
+  /* each half carries the bar's corner radius itself, and the phone's own
+     rectangular tap flash is turned off, so a press never shows square corners */
+  .resume-split a { -webkit-tap-highlight-color: transparent; }
+  .resume-split .resume-view { flex: 1; border-radius: 14px 0 0 14px; }
   .resume-split .resume-download {
     padding: 18px 22px;
     border-left: 1px solid rgba(243, 239, 231, 0.3);
+    border-radius: 0 14px 14px 0;
   }
 
   /* availability tag: a pill tucked inside the hero's rounded corner */
