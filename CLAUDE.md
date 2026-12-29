@@ -10,10 +10,10 @@ Personal site for beckettfrey.com: a single static page with no build step, depe
 
 Everything lives in `index.html`: inline `<style>`, markup, and one small inline `<script>`. Keep it that way; don't split into separate files or add a framework.
 
-- **Layout**: a two-column grid (`.frame`). On the left, `.video-panel` holds the hero video (`hero.mp4`, with `poster.jpg` as the poster frame) under a scrim, plus the name block and social icons. On the right, `.info-panel` holds the About, Projects, Experience, and Education sections and the resume bar (`.resume-dock`, sticky at the bottom of the window on desktop). Below 880px the columns stack and the page scrolls. On desktop the body is `overflow: hidden` and only the info panel scrolls.
-- **Hero positioning**: `.name-block` and `.socials` are left-aligned at the bottom of `.video-panel` (`justify-content: flex-end`), over the calm foreground of the frame so the title doesn't cross the subject. This is tuned to the current `hero.mp4` crop, so recheck it if the video changes.
+- **Layout**: a two-column grid (`.frame`). On the left, `.video-panel` holds the hero video (`hero.mp4`, with `poster.jpg` as the poster frame) under a scrim, plus the name block and social icons. On the right, `.info-panel` holds the About, Education, Experience, and Projects sections and the resume bar. Below 880px the columns stack and the page scrolls. On desktop the body is `overflow: hidden` and only the info panel scrolls.
+- **Hero positioning**: `.name-block` is pushed down with `translateY` (14vh on mobile, 19vh at ≥881px) so the title clears the subject in the video frame. These values are tuned to the current `hero.mp4` crop, so recheck them if the video changes.
 - **Theme**: colors come from `:root` vars (`--accent`, `--ink`, `--ink-soft`, `--rule`). The font is `'Nunito'`, but no webfont is loaded, so it renders as `system-ui` unless Nunito is installed locally.
-- **Content entries**: Experience and Education use `.entry` (quiet year column, bold `.title`, plain `.org` lines). Projects use `.entry.project` (single column, linked title, bullets).
+- **Content entries**: Experience uses `.entry` (year column + details). Projects use `.entry.project` (single column, linked title).
 
 ## Resume links
 
