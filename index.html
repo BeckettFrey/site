@@ -431,12 +431,11 @@
     .status-badge { top: 14px; left: 14px; }
     .credit { top: 24px; right: 18px; }
     .legal { padding: 2px 0 20px; }
-    /* the name sits near the middle of the hero and the icons sit near its
-       bottom edge, as on desktop. Both are in normal flow, so they can't
-       collide on short or zoomed screens; the distance between them tracks
-       the screen height, which is what keeps the name mid-frame. */
+    /* the name sits a set distance above the icons, in normal flow, so the two
+       can't collide on short or zoomed screens; the distance tracks the screen
+       height so common phones look the same as with the old translateY */
     .name-block { margin: auto 0 0; transform: none; }
-    .socials { margin: clamp(56px, calc(26vh - 123px), 104px) 0 0; padding-top: 0; }
+    .socials { margin-top: clamp(16px, calc(26vh - 163px), 64px); padding-top: 0; }
     /* shrink the hero type on very narrow or zoomed screens instead of wrapping */
     .name { font-size: min(48px, 12.8vw); }
     .role { font-size: min(14px, 3.8vw); }
