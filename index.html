@@ -426,17 +426,17 @@
   @media (max-width: 880px) {
     .frame { grid-template-columns: 1fr; min-height: 100vh; padding: 16px; }
     :root { --radius: 18px; }
-    .video-panel { position: relative; top: auto; height: auto; min-height: 60vh; padding: 48px 32px clamp(44px, 6vh, 64px); border-radius: var(--radius) var(--radius) 0 0; }
+    .video-panel { position: relative; top: auto; height: auto; min-height: 60vh; padding: 48px 32px; border-radius: var(--radius) var(--radius) 0 0; }
     .info-panel { padding: 48px 32px; min-height: 0; border-radius: 0 0 var(--radius) var(--radius); }
     .status-badge { top: 14px; left: 14px; }
     .credit { top: 24px; right: 18px; }
     .legal { padding: 2px 0 20px; }
-    /* name, role and icons form one group anchored to the bottom of the hero,
-       in normal flow, so they can't collide on short or zoomed screens. The
-       space under the icons (the panel's bottom padding) stays a little larger
-       than the space above them, and both grow with the screen height. */
+    /* the name sits near the middle of the hero and the icons sit near its
+       bottom edge, as on desktop. Both are in normal flow, so they can't
+       collide on short or zoomed screens; the distance between them tracks
+       the screen height, which is what keeps the name mid-frame. */
     .name-block { margin: auto 0 0; transform: none; }
-    .socials { margin: clamp(20px, calc(5vh - 5px), 56px) 0 0; padding-top: 0; }
+    .socials { margin: clamp(56px, calc(26vh - 123px), 104px) 0 0; padding-top: 0; }
     /* shrink the hero type on very narrow or zoomed screens instead of wrapping */
     .name { font-size: min(48px, 12.8vw); }
     .role { font-size: min(14px, 3.8vw); }
