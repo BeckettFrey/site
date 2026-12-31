@@ -39,5 +39,5 @@ The resume PDF isn't in this repo. It's built in the separate `beckettfrey/latex
 ## Content conventions
 
 - Escape `&` as `&amp;` in content (the existing entries do this).
-- External links in the info panel use `target="_blank" rel="noopener"`.
+- External links use `target="_blank" rel="noopener"`, in the info panel and in the hero (the GitHub and LinkedIn icons, the video credit). The email links are `mailto:` and stay as they are.
 - The hero video credit (`.credit`, Joe Clark) is required attribution. It's intentionally small and discreet, so don't remove it.
