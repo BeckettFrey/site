@@ -624,8 +624,10 @@
     // Start the hero video here, not with the autoplay attribute. When an iPhone
     // refuses to autoplay (Low Power Mode, or a hot phone) the attribute makes it
     // draw a play button over the video; started this way, the poster just stays up.
+    // Visitors who ask their device for reduced motion keep the still poster.
     var hero = document.getElementById('heroVideo');
-    if (hero) {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (hero && !calm) {
       var started = hero.play();
       if (started && started.catch) { started.catch(function () {}); }
     }
