@@ -469,7 +469,6 @@
       id="heroVideo"
       poster="poster.jpg"
       preload="auto"
-      autoplay
       loop
       muted
       playsinline
@@ -622,6 +621,15 @@
 
 <script>
   (function () {
+    // Start the hero video here, not with the autoplay attribute. When an iPhone
+    // refuses to autoplay (Low Power Mode, or a hot phone) the attribute makes it
+    // draw a play button over the video; started this way, the poster just stays up.
+    var hero = document.getElementById('heroVideo');
+    if (hero) {
+      var started = hero.play();
+      if (started && started.catch) { started.catch(function () {}); }
+    }
+
     // iOS only applies :active (the pressed look) when a touch listener exists
     document.addEventListener('touchstart', function () {}, { passive: true });
 
