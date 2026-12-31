@@ -443,6 +443,11 @@
     .socials a { width: 44px; height: 44px; padding: 7px; }
   }
 
+  /* tablets in portrait: the stacked hero is wide, so the name grows with it */
+  @media (min-width: 600px) and (max-width: 880px) and (min-height: 700px) {
+    .name { font-size: clamp(48px, 8vw, 72px); }
+  }
+
   /* too narrow for badge and credit side by side: tuck the credit under the badge */
   @media (max-width: 359px) {
     .credit { top: 54px; left: 18px; right: auto; }
